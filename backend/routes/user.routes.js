@@ -1,26 +1,64 @@
-const express = require("express");
-const routes = express.Router()
-const protect = require("../middleware/protect");
-const upload = require("../middleware/upload")
 
-const {   
+// User routes.
+// Handles authentication, profile retrieval, profile updates, and user-owned project access.
+
+// Express-ის შემოტანა
+const express = require("express");
+
+// ახალი Router-ის შექმნა
+const routes = express.Router();
+
+// Middleware-ების შემოტანა
+const protect = require("../middleware/protect");
+const upload = require("../middleware/upload");
+
+
+// User controller-იდან საჭირო ფუნქციების შემოტანა
+const {
     register,
     login,
     logout,
     updateAvatar,
     profile,
     updateProfile
-} = require("../controllers/user.controller")
+} = require("../controllers/user.controller");
 
-const { getUserProjects } = require("../controllers/project.controller")
 
-routes.post('/register', register)
-routes.post('/login', login)
-routes.post('/logout', logout)
+// Project controller-იდან მომხმარებლის პროექტების წამოღება
+const {
+    getUserProjects
+} = require("../controllers/project.controller");
+
+
+// ==================== AUTH ROUTES ====================
+
+// ახალი მომხმარებლის რეგისტრაცია
+routes.post("/register", register);
+
+// მომხმარებლის login
+routes.post("/login", login);
+
+// მომხმარებლის logout
+routes.post("/logout", logout);
+
+
+// ==================== PROFILE ROUTES ====================
+
+// მომხმარებლის avatar-ის დამატება/განახლება
 routes.post("/avatar", protect, upload.single("avatar"), updateAvatar);
-routes.put("/avatar", protect, upload.single("avatar"), updateAvatar);
-routes.get('/projects', protect, getUserProjects)
-routes.get('/profile', protect, profile)
-routes.put('/profile', protect, updateProfile)
 
-module.exports = routes
+// avatar-ის განახლება PUT request-ით
+routes.put("/avatar", protect, upload.single("avatar"), updateAvatar);
+
+// მომხმარებლის პროექტების წამოღება
+routes.get("/projects", protect, getUserProjects);
+
+// მომხმარებლის profile-ის მიღება
+routes.get("/profile", protect, profile);
+
+// მომხმარებლის profile-ის განახლება
+routes.put("/profile", protect, updateProfile);
+
+
+// Router-ის export
+module.exports = routes;

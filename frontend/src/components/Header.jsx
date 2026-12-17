@@ -1,3 +1,5 @@
+// Main navigation bar.
+// Shows the site menu, login/logout controls, and admin-only routes based on current user state.
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import { useState } from "react";

@@ -1,3 +1,5 @@
+// Statistics block for the About page.
+// Shows GOA Academy metrics like student count, projects, and success numbers.
 import { motion } from 'framer-motion';
 import { FaUsers, FaProjectDiagram, FaCode, FaTrophy, FaClock, FaGlobe } from 'react-icons/fa';
 import { GiBoxingGlove } from 'react-icons/gi';

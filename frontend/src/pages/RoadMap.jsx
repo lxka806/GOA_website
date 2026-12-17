@@ -1,3 +1,5 @@
+// Roadmap page.
+// Explains the learning progression from beginner skills to professional web development.
 import {
     FaHtml5,
     FaJs,

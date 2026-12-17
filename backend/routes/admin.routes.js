@@ -1,32 +1,23 @@
-const express = require("express");
+const express = require("express"); // Express-ის შემოტანა
+const router = express.Router(); // ახალი Router-ის შექმნა
 
-const router = express.Router();
 
-
+// Controller-ებიდან საჭირო ფუნქციების შემოტანა
 const {
     getUsers,
-    deleteUser,
 } = require("../controllers/admin.controller");
 
 
-const protect = require("../middleware/protect");
-const adminOnly = require("../middleware/admin");
+const protect = require("../middleware/protect"); // ამოწმებს არის თუ არა მომხმარებელი ავტორიზებული
+const adminOnly = require("../middleware/admin"); // ამოწმებს არის თუ არა მომხმარებელი Admin
 
 
-
-router.get(
+router.get( // GET request — მომხმარებლების წამოსაღებად
     "/users",
-    protect,
-    adminOnly,
-    getUsers
+    protect, // ჯერ ამოწმებს მომხმარებლის authentication-ს
+    adminOnly, // შემდეგ ამოწმებს მომხმარებელი Admin არის თუ არა
+    getUsers 
 );
 
 
-router.delete(
-    "/users/:id",
-    protect,
-    adminOnly,
-    deleteUser
-);
-
-module.exports = router;
+module.exports = router; // ამ router-ის export, რათა სხვა ფაილში გამოვიყენოთ

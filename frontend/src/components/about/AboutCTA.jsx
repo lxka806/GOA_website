@@ -1,3 +1,5 @@
+// CTA section for the About page.
+// Encourages visitors to sign up or browse courses with a strong action-focused layout.
 import { motion } from 'framer-motion';
 import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";

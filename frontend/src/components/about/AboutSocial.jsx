@@ -1,3 +1,5 @@
+// Social links block for the About page.
+// Displays GOA's public community links in a clean, animated call-to-action section.
 import { motion } from 'framer-motion';
 import { FaGithub, FaTwitter, FaYoutube, FaDiscord, FaInstagram, FaLinkedin, FaFacebook, FaTiktok } from 'react-icons/fa';
 

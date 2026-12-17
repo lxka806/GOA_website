@@ -1,3 +1,5 @@
+// Community posts page.
+// Displays posts, comments, likes, and the admin create-post form for the GOA feed.
 import { useEffect, useState } from "react";
 import { api } from "../api";
 import { useAuth } from "../hooks/useAuth";
@@ -218,8 +220,7 @@ function Posts() {
                             </p>
                         </div>
                     </div>
-
-                    {user && (
+                    {user?.role === "admin" && (
                         <button
                             onClick={() => setShowCreateForm(!showCreateForm)}
                             className={`

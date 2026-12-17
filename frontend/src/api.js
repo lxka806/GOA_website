@@ -1,50 +1,27 @@
-const API_BASE = import.meta.env.VITE_API_URL || "";
 
-const request = async (path, options = {}) => {
-  const fetchOptions = {
-    credentials: "include",
+const API_BASE_URL = import.meta.env.VITE_API_URL || "";
+
+const sendRequest = async (endpoint, options = {}) => {
+  const isFormData = options.body instanceof FormData;
+
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
     method: options.method || "GET",
+    credentials: "include",
+
     headers: {
-      Accept: "application/json",
-      ...(options.headers || {}),
+      Accept: "application/json", // ველოდებით JSON პასუხს
+      ...(isFormData ? {} : { "Content-Type": "application/json" }),
+      ...options.headers,
     },
-  };
 
-  if (options.body !== undefined) {
-    if (
-      typeof options.body === "object" &&
-      options.body !== null &&
-      !Array.isArray(options.body) &&
-      !(options.body instanceof FormData) &&
-      "body" in options.body &&
-      "headers" in options.body
-    ) {
-      fetchOptions.body = options.body.body;
-      fetchOptions.headers = {
-        ...fetchOptions.headers,
-        ...options.body.headers,
-      };
-    } else {
-      fetchOptions.body = options.body;
-      if (typeof options.body === "object" && !(options.body instanceof FormData)) {
-        fetchOptions.headers = {
-          ...fetchOptions.headers,
-          "Content-Type": "application/json",
-        };
-        fetchOptions.body = JSON.stringify(options.body);
-      }
-    }
-  }
+    body: options.body
+      ? isFormData
+        ? options.body
+        : JSON.stringify(options.body)
+      : undefined,
+  });
 
-  const response = await fetch(`${API_BASE}${path}`, fetchOptions);
-  const text = await response.text();
-  let data;
-
-  try {
-    data = text ? JSON.parse(text) : {};
-  } catch {
-    data = { message: text };
-  }
+  const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
     throw new Error(data.message || "Request failed");
@@ -54,17 +31,14 @@ const request = async (path, options = {}) => {
 };
 
 export const api = {
-  get: (path) => request(path, { method: "GET" }),
-  post: (path, body) => request(path, { method: "POST", body }),
-  put: (path, body) => request(path, { method: "PUT", body }),
-  del: (path) => request(path, { method: "DELETE" }),
+  get: (endpoint) => sendRequest(endpoint),
+
+  post: (endpoint, data) =>
+    sendRequest(endpoint, { method: "POST", body: data }),
+
+  put: (endpoint, data) =>
+    sendRequest(endpoint, { method: "PUT", body: data }),
+
+  delete: (endpoint) =>
+    sendRequest(endpoint, { method: "DELETE" }),
 };
-
-export const json = (payload) => ({
-  body: JSON.stringify(payload),
-  headers: { "Content-Type": "application/json" },
-});
-
-export const formData = (payload) => ({
-  body: payload,
-});

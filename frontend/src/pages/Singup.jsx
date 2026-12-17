@@ -1,4 +1,6 @@
-﻿import { useState } from "react";
+﻿// Signup page.
+// Handles user registration and collects the details needed for a GOA student profile.
+import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import { 

@@ -1,3 +1,5 @@
+// User profile page.
+// Lets the current user view and edit personal information and upload a profile avatar.
 import { useEffect, useState } from "react";
 import { api } from "../api";
 import { useAuth } from "../hooks/useAuth";

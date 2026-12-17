@@ -1,3 +1,5 @@
+// Admin dashboard page.
+// Shows all registered users for administrators and supports searching the account list.
 import { useEffect, useState } from "react";
 import { api } from "../api";
 import { useAuth } from "../hooks/useAuth";

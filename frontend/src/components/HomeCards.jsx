@@ -1,3 +1,5 @@
+// Small stat card used on the home page.
+// Displays an icon, numeric metric, and label for promotional/stat blocks.
 function HomeCards({ icon, number, name }) {
     return (
         <div className="rounded-[28px] flex items-center gap-6 bg-goa-600/10 px-8 py-6 w-[250px] bg-goa-600/10 backdrop-blur-sm transition hover:scale-[1.02] hover:bg-goa-600/20">

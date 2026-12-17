@@ -1,3 +1,5 @@
+// Roadmap timeline card.
+// Used to display one step in the learning progression with icon, title, and text.
 function RoadMapCard({ icon, step, title, description }) {
     return (
         <div className="relative flex gap-8 items-start">

@@ -1,3 +1,5 @@
+// Admin authorization guard.
+// This middleware allows access only to users whose role is "admin".
 const adminOnly = (req, res, next) => {
     try {
         if (req.user.role !== "admin") {

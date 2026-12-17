@@ -1,3 +1,6 @@
+// Cloudinary configuration.
+// This file initializes the cloud storage service used for user avatars
+// and uploaded project/post images so files can be saved outside MongoDB.
 const cloudinary = require("cloudinary").v2;
 
 

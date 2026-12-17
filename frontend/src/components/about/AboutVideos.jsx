@@ -1,3 +1,5 @@
+// Featured videos section for the About page.
+// Displays a set of YouTube videos related to GOA with thumbnail previews and links.
 import { motion } from 'framer-motion';
 import { FaPlay, FaClock } from 'react-icons/fa';
 

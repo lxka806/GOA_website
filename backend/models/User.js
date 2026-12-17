@@ -1,7 +1,10 @@
+// Mongoose-ის შემოტანა
 const mongoose = require("mongoose");
 
+// User-ის Schema-ს შექმნა
 const userSchema = new mongoose.Schema(
     {
+        // მომხმარებლის სრული სახელი
         fullName: {
             type: String,
             required: true,
@@ -10,6 +13,7 @@ const userSchema = new mongoose.Schema(
             maxlength: 50,
         },
 
+        // მომხმარებლის username
         username: {
             type: String,
             required: true,
@@ -19,6 +23,7 @@ const userSchema = new mongoose.Schema(
             maxlength: 30,
         },
 
+        // მომხმარებლის email
         email: {
             type: String,
             required: true,
@@ -27,68 +32,58 @@ const userSchema = new mongoose.Schema(
             trim: true,
         },
 
+        // მომხმარებლის პაროლი
         password: {
             type: String,
             required: true,
             minlength: 8,
         },
 
-        // Profile
+        // მომხმარებლის პროფილის ფოტო
         avatar: {
             type: String,
             default: "",
         },
 
+        // მომხმარებლის მოკლე აღწერა
         bio: {
             type: String,
             maxlength: 300,
             default: "",
         },
 
+        // მომხმარებლის ქვეყანა
         country: {
             type: String,
             default: "",
         },
 
+        // GitHub-ის პროფილის ბმული
         github: {
             type: String,
             default: "",
         },
 
+        // მომხმარებლის Portfolio-ს ბმული
         portfolio: {
             type: String,
             default: "",
         },
 
-        // Role
+        // მომხმარებლის როლი
         role: {
             type: String,
             enum: ["student", "admin"],
             default: "student",
         },
-
-        // Learning
-        xp: {
-            type: Number,
-            default: 0,
-        },
-
-        level: {
-            type: Number,
-            default: 1,
-        },
-
-        achievements: [
-        {
-            type: mongoose.Schema.Types.ObjectId,
-            ref: "Achievement",
-        },
-        ],
     },
+
     {
+        // ავტომატურად ამატებს createdAt და updatedAt ველებს
         timestamps: true,
     }
 );
 
 
+// User model-ის შექმნა და export
 module.exports = mongoose.model("User", userSchema);

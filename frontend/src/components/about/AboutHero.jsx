@@ -1,3 +1,5 @@
+// Hero section for the About page.
+// Introduces GOA Academy and highlights the community, tech, and MMA identity.
 import { motion } from 'framer-motion';
 import { FaCode, FaUsers, FaRocket } from 'react-icons/fa';
 import { GiBoxingGlove } from 'react-icons/gi';

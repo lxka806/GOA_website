@@ -1,4 +1,6 @@
-﻿import { useState } from "react";
+﻿// Login page.
+// Provides the authentication form for returning users.
+import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import { FaEnvelope, FaLock, FaUserShield, FaArrowRight } from "react-icons/fa";

@@ -1,3 +1,5 @@
+// Animated headline component.
+// Cycles through motivational phrases to create a typing-style effect on the home page.
 import { useEffect, useState } from "react";
 
 const words = [

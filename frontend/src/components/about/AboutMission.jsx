@@ -1,3 +1,5 @@
+// Mission and values block for the About page.
+// Highlights the academy's purpose, philosophy, and community-driven approach.
 import { motion } from 'framer-motion';
 import { FaBullseye, FaHeart, FaLightbulb, FaHandshake } from 'react-icons/fa';
 

@@ -1,3 +1,5 @@
+// Courses page.
+// Lists training programs and MMA classes in a filterable catalog with visual cards.
 import { FaCode, FaPython, FaReact, FaNodeJs, FaFistRaised } from "react-icons/fa";
 import { SiMongodb, SiJavascript } from "react-icons/si";
 import { GiBoxingGlove, GiFist,  } from "react-icons/gi";

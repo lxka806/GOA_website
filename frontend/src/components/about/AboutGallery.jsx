@@ -1,3 +1,5 @@
+// Gallery section for the About page.
+// Shows GOA images in a responsive grid and opens a full-size lightbox when clicked.
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { FaTimes, FaExpand } from 'react-icons/fa';

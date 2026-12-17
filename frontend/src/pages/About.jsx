@@ -1,3 +1,5 @@
+// About page composition.
+// Combines all about-page sections into one long landing page for the academy story.
 import AboutHero from "../components/about/AboutHero";
 import AboutMission from "../components/about/AboutMission";
 import AboutGallery from "../components/about/AboutGallery";

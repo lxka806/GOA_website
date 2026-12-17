@@ -1,3 +1,5 @@
+// Home page.
+// This is the main landing page for GOA Academy, including hero banner and CTA sections.
 import TypingText from "../components/TypingText";
 import HomeCards from "../components/HomeCards";
 import { FaUsers } from "react-icons/fa";

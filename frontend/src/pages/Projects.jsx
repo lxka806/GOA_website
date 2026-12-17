@@ -1,3 +1,5 @@
+// Projects showcase page.
+// Displays student projects and supports creating, editing, and deleting project entries.
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api";
@@ -165,20 +167,18 @@ function Projects() {
 
         {/* Image Lightbox */}
         {selectedImage && (
-          <div 
-            className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4 cursor-pointer"
-            onClick={() => setSelectedImage(null)}
-          >
-            <button 
-              className="absolute top-4 right-4 text-white/70 hover:text-white text-3xl transition-colors"
+          <div className="fixed inset-0 z-[9999] bg-black/95 flex items-center justify-center">
+            <button
               onClick={() => setSelectedImage(null)}
+              className="absolute top-5 right-5 text-white text-3xl z-10"
             >
-              <FaTimes />
+              &times;
             </button>
-            <img 
-              src={selectedImage} 
-              alt="Full size" 
-              className="max-w-full max-h-[90vh] object-contain rounded-lg"
+
+            <img
+              src={selectedImage}
+              alt="Full size"
+              className="max-w-[95vw] max-h-[95vh] w-auto h-auto object-contain"
             />
           </div>
         )}
@@ -418,31 +418,28 @@ function Projects() {
               >
                 {/* Image */}
                 {project.image && (
-                  <div className="relative w-full bg-black/40">
-                    <div className="relative" style={{ maxHeight: '300px' }}>
-                      <img 
-                        src={project.image} 
-                        alt={project.title} 
-                        className="w-full h-auto max-h-[300px] object-contain bg-black/60"
-                        style={{ minHeight: '150px' }}
-                      />
-                      <button
-                        onClick={() => setSelectedImage(project.image)}
-                        className="
-                          absolute bottom-3 right-3
-                          bg-black/60 hover:bg-black/80
-                          backdrop-blur-sm
-                          p-2 rounded-lg
-                          text-white/70 hover:text-white
-                          transition-all duration-200
-                          border border-white/10
-                          opacity-0 group-hover:opacity-100
-                        "
-                        title="View full size"
-                      >
-                        <FaExternalLinkAlt className="text-xs" />
-                      </button>
-                    </div>
+                  <div className="relative aspect-video w-full overflow-hidden bg-black/40">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <button
+                      onClick={() => setSelectedImage(project.image)}
+                      className="
+                        absolute bottom-3 right-3
+                        bg-black/60 hover:bg-black/80
+                        backdrop-blur-sm
+                        p-2 rounded-lg
+                        text-white/70 hover:text-white
+                        transition-all duration-200
+                        border border-white/10
+                        opacity-0 group-hover:opacity-100
+                      "
+                      title="View full size"
+                    >
+                      <FaExternalLinkAlt className="text-xs" />
+                    </button>
                   </div>
                 )}
 
